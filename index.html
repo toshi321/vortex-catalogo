@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catálogo · Vortex</title>
+<meta name="description" content="Catálogo en línea con existencia en tiempo real.">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 130'%3E%3Cpath d='M4 10L52 10L80 70L116 10L156 10L80 124Z' fill='%23c9a45c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0d;--card:#141312;--card2:#1a1816;--line:#2a2620;--gold:#c9a45c;--gold2:#f1d48f;--text:#f3ede2;--muted:#9a9184;--ok:#3ccf8e;--warn:#f0b44c;--bad:#e5675f}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:-20%;background:radial-gradient(40% 35% at 15% 0%,rgba(201,164,92,.13),transparent 70%),radial-gradient(35% 30% at 100% 100%,rgba(201,164,92,.08),transparent 70%);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:22px 18px 80px}
+header.top{display:flex;align-items:center;gap:14px;padding:8px 0 22px}
+.logo{width:52px;height:auto;flex:none;filter:drop-shadow(0 0 14px rgba(201,164,92,.5));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+.brand h1{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(26px,4vw,38px);letter-spacing:.04em}
+.brand small{display:block;color:var(--gold);letter-spacing:.32em;font-size:10.5px;font-weight:600;text-transform:uppercase;margin-top:2px}
+.live{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);border:1px solid var(--line);padding:7px 12px;border-radius:999px;background:rgba(20,19,18,.7)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(60,207,142,.6);animation:pulse 2s infinite}
+.live.off i{background:var(--muted);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(60,207,142,0)}100%{box-shadow:0 0 0 0 rgba(60,207,142,0)}}
+.tools{position:sticky;top:0;z-index:5;display:flex;flex-direction:column;gap:12px;padding:12px 0 14px;background:linear-gradient(var(--bg) 75%,transparent)}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;transition:border-color .2s,box-shadow .2s}
+.search:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,164,92,.12)}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:15px}
+.search svg{color:var(--gold)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:8px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer;transition:all .2s}
+.chip:hover{color:var(--text);border-color:#4a4134}
+.chip.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1206;border-color:transparent;font-weight:600;box-shadow:0 6px 18px rgba(201,164,92,.25)}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;margin:2px 2px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;overflow:hidden;opacity:0;transform:translateY(12px);animation:in .5s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(201,164,92,.55);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px rgba(201,164,92,.15)}
+@keyframes in{to{opacity:1;transform:none}}
+.card.flash{animation:flash 1.4s ease}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(241,212,143,.9);border-color:var(--gold2)}100%{box-shadow:0 0 0 14px rgba(241,212,143,0)}}
+.ph{position:relative;aspect-ratio:1/1;background:radial-gradient(circle at 50% 40%,#211e19,#121110);display:grid;place-items:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.05)}
+.ph .noimg{width:34%;height:auto;opacity:.18}
+.badge{position:absolute;top:10px;left:10px;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;backdrop-filter:blur(6px);background:rgba(11,11,13,.7);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px}
+.badge i{width:7px;height:7px;border-radius:50%}
+.b-ok i{background:var(--ok)}.b-pocas i{background:var(--warn)}.b-agotado i{background:var(--bad)}
+.b-agotado{color:#f4b1ac}
+.body{display:flex;flex-direction:column;gap:6px;padding:14px 14px 12px;flex:1}
+.cat{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.name{font-weight:600;font-size:14.5px;line-height:1.3}
+.code{font-size:11.5px;color:var(--muted);font-family:ui-monospace,Consolas,monospace}
+.prices{display:flex;flex-direction:column;gap:4px;margin-top:auto;padding-top:8px}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.price span{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.price b{white-space:nowrap;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:700;color:var(--gold2);font-variant-numeric:lining-nums tabular-nums}
+.price.sec b{font-size:17px;color:var(--text)}
+.ask{margin:4px 14px 14px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#0b1a10;background:linear-gradient(135deg,#5fe39b,#25b866);font-weight:600;font-size:13.5px;padding:11px;border-radius:12px;transition:filter .2s,transform .2s}
+.ask:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.ask.dis{background:#2a2622;color:var(--muted);pointer-events:none}
+.empty,.state{text-align:center;color:var(--muted);padding:70px 20px}
+.state h2{font-family:"Cormorant Garamond",serif;color:var(--text);font-size:30px;margin:12px 0 6px}
+.skel{height:330px;border-radius:18px;background:linear-gradient(90deg,#141312 25%,#1d1b18 50%,#141312 75%);background-size:200% 100%;animation:sk 1.3s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+footer{margin-top:40px;text-align:center;color:#5d564c;font-size:11.5px;letter-spacing:.2em}
+footer b{color:var(--gold)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:10;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#5fe39b,#25b866);box-shadow:0 12px 30px rgba(37,184,102,.4);color:#fff;text-decoration:none;transition:transform .2s}
+.fab:hover{transform:scale(1.07)}
+@media (max-width:520px){.price{flex-direction:column;align-items:flex-start;gap:0}.price b{font-size:19px}.price.sec b{font-size:15px}.brand h1{font-size:24px}.brand small{letter-spacing:.18em;font-size:9.5px}.logo{width:42px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.body{padding:10px}.price b{font-size:18px}.name{font-size:13px}.ask{margin:2px 10px 10px;font-size:12px;padding:9px}.live span{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <svg class="logo" viewBox="0 0 160 130" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fff8e1"/><stop offset=".2" stop-color="#f1d48f"/><stop offset="1" stop-color="#c9a45c"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a45c"/><stop offset="1" stop-color="#7a5f2c"/></linearGradient><linearGradient id="g3" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5f2c"/><stop offset="1" stop-color="#2a1f0e"/></linearGradient><linearGradient id="g4" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d48f"/><stop offset=".6" stop-color="#c9a45c"/><stop offset="1" stop-color="#7a5f2c"/></linearGradient></defs><path d="M4 10L30 10L80 124Z" fill="url(#g1)"/><path d="M30 10L52 10L80 70L80 124Z" fill="url(#g2)"/><path d="M80 70L116 10L134 10L80 124Z" fill="url(#g3)"/><path d="M134 10L156 10L80 124Z" fill="url(#g4)"/></svg>
+    <div class="brand"><h1 id="store">Catálogo</h1><small>Existencia en tiempo real</small></div>
+    <div class="live off" id="live"><i></i><span>Conectando…</span></div>
+  </header>
+  <div id="app">
+    <div class="tools">
+      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" placeholder="Buscar por nombre o código…" autocomplete="off"></label>
+      <div class="cats" id="cats"></div>
+    </div>
+    <div class="meta"><span id="count"></span><span id="upd"></span></div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <footer>CATÁLOGO HECHO CON <b>VORTEX FACTURACIÓN</b></footer>
+</div>
+<a class="fab" id="fab" hidden target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1a16 16 0 0 1-1.6-.6 12.6 12.6 0 0 1-4.8-4.3c-.4-.5-1-1.5-1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.6-.1 1.3Z"/></svg></a>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+const SUPABASE_URL = "https://ucropwvciotnbkxjsbie.supabase.co";
+const SUPABASE_KEY = "sb_publishable_FQD9BwD07VDsno4SkPMGKg_r29AKeOr";
+const slug = new URLSearchParams(location.search).get("t") || "";
+const $ = (id) => document.getElementById(id);
+const grid = $("grid");
+grid.innerHTML = '<div class="skel"></div>'.repeat(8);
+const money = (c) => "RD$ " + (c / 100).toLocaleString("es-DO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const qty = (m) => (m / 1000).toLocaleString("es-DO", { maximumFractionDigits: 3 });
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let store = null, items = new Map(), cat = "", q = "", firstPaint = true;
+const flashing = new Set();
+
+function waLink(text) {
+  const n = (store?.whatsapp || "").replace(/\D/g, "");
+  if (!n) return null;
+  const num = n.length === 10 ? "1" + n : n;
+  return `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+}
+function level(it) {
+  if (it.stock_level === "agotado") return ["agotado", "Agotado"];
+  if (it.stock_milli !== null && it.stock_milli !== undefined) return [it.stock_level === "pocas" ? "pocas" : "ok", `Quedan ${qty(it.stock_milli)}${it.unit ? " " + it.unit : ""}`];
+  return it.stock_level === "pocas" ? ["pocas", "Pocas unidades"] : ["ok", "Disponible"];
+}
+function render() {
+  const list = [...items.values()]
+    .filter((it) => !(store?.hide_out && it.stock_level === "agotado"))
+    .filter((it) => !cat || it.category === cat)
+    .filter((it) => !q || (it.name + " " + (it.code || "")).toLowerCase().includes(q))
+    .sort((a, b) => (a.stock_level === "agotado") - (b.stock_level === "agotado") || a.name.localeCompare(b.name, "es"));
+  const cats = [...new Set([...items.values()].filter((it) => !(store?.hide_out && it.stock_level === "agotado")).map((i) => i.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
+  $("cats").innerHTML = [`<button class="chip ${cat ? "" : "on"}" data-c="">Todo</button>`, ...cats.map((c) => `<button class="chip ${c === cat ? "on" : ""}" data-c="${esc(c)}">${esc(c)}</button>`)].join("");
+  $("count").textContent = `${list.length} producto${list.length === 1 ? "" : "s"}`;
+  if (!list.length) { grid.innerHTML = `<div class="empty" style="grid-column:1/-1">No hay productos que coincidan.</div>`; return; }
+  grid.innerHTML = list.map((it, i) => {
+    const [lv, lvText] = level(it);
+    const prices = [];
+    if (it.wholesale_cents !== null && it.wholesale_cents !== undefined) prices.push(["Por mayor", it.wholesale_cents]);
+    if (it.retail_cents !== null && it.retail_cents !== undefined) prices.push(["Al detalle", it.retail_cents]);
+    const wa = waLink(`Hola, me interesa: ${it.name}${it.code ? " (" + it.code + ")" : ""}`);
+    return `<article class="card ${flashing.has(it.pid) ? "flash" : ""}" style="animation-delay:${firstPaint ? Math.min(i, 16) * 40 : 0}ms">
+      <div class="ph">${it.photo_url ? `<img loading="lazy" src="${esc(it.photo_url)}" alt="${esc(it.name)}">` : `<svg class="noimg" viewBox="0 0 160 130"><path d="M4 10L52 10L80 70L116 10L156 10L80 124Z" fill="#c9a45c"/></svg>`}
+        <span class="badge b-${lv}"><i></i>${esc(lvText)}</span></div>
+      <div class="body">${it.category ? `<span class="cat">${esc(it.category)}</span>` : ""}<span class="name">${esc(it.name)}</span>${it.code ? `<span class="code">${esc(it.code)}</span>` : ""}
+        <div class="prices">${prices.map(([l, c], k) => `<div class="price ${k ? "sec" : ""}"><span>${l}</span><b>${money(c)}</b></div>`).join("") || `<div class="price"><span>Precio</span><b style="font-size:15px">Consultar</b></div>`}</div></div>
+      ${wa ? `<a class="ask ${lv === "agotado" ? "dis" : ""}" href="${wa}" target="_blank" rel="noopener">Pedir por WhatsApp</a>` : ""}
+    </article>`;
+  }).join("");
+  firstPaint = false;
+}
+function state(title, text) {
+  $("app").innerHTML = `<div class="state"><svg width="80" viewBox="0 0 160 130"><path d="M4 10L52 10L80 70L116 10L156 10L80 124Z" fill="#c9a45c"/></svg><h2>${esc(title)}</h2><p>${esc(text)}</p></div>`;
+}
+$("cats").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) { cat = b.dataset.c; render(); } });
+$("q").addEventListener("input", (e) => { q = e.target.value.trim().toLowerCase(); render(); });
+function stamp() { $("upd").textContent = "Actualizado " + new Date().toLocaleTimeString("es-DO", { hour: "numeric", minute: "2-digit" }); }
+
+async function main() {
+  if (!slug) return state("Catálogo no encontrado", "Pide el link completo a la tienda.");
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } });
+  const { data: s } = await sb.from("catalog_stores").select("id,slug,name,whatsapp,show_retail,show_wholesale,stock_mode,hide_out,active").eq("slug", slug).maybeSingle();
+  if (!s) return state("Catálogo no encontrado", "Revisa que el link esté completo.");
+  if (!s.active) return state("Catálogo no disponible", "Esta tienda pausó su catálogo por ahora.");
+  store = s; $("store").textContent = s.name; document.title = `${s.name} · Catálogo`;
+  const fab = $("fab"); const w = waLink(`Hola ${s.name}, vi su catálogo y quiero hacer un pedido.`); if (w) { fab.href = w; fab.hidden = false; }
+  const all = []; let from = 0;
+  for (;;) {
+    const { data, error } = await sb.from("catalog_items").select("pid,code,name,category,unit,retail_cents,wholesale_cents,stock_milli,stock_level,photo_url").eq("store_id", s.id).range(from, from + 999);
+    if (error) break; all.push(...data); if (data.length < 1000) break; from += 1000;
+  }
+  all.forEach((it) => items.set(it.pid, it)); render(); stamp();
+  const live = $("live");
+  sb.channel("cat-" + s.id)
+    .on("postgres_changes", { event: "*", schema: "public", table: "catalog_items", filter: `store_id=eq.${s.id}` }, (p) => {
+      if (p.eventType === "DELETE") { if (p.old?.pid) items.delete(p.old.pid); }
+      else { items.set(p.new.pid, p.new); flashing.add(p.new.pid); setTimeout(() => { flashing.delete(p.new.pid); }, 1500); }
+      clearTimeout(window.__r); window.__r = setTimeout(() => { render(); stamp(); }, 120);
+    })
+    .on("postgres_changes", { event: "UPDATE", schema: "public", table: "catalog_stores", filter: `id=eq.${s.id}` }, (p) => {
+      if (!p.new.active) return state("Catálogo no disponible", "Esta tienda pausó su catálogo por ahora.");
+      store = { ...store, ...p.new }; $("store").textContent = store.name; render();
+    })
+    .subscribe((st) => { const on = st === "SUBSCRIBED"; live.classList.toggle("off", !on); live.querySelector("span").textContent = on ? "En vivo" : "Reconectando…"; });
+  // Por si el navegador durmió la conexión: refresca al volver a la pestaña.
+  document.addEventListener("visibilitychange", async () => {
+    if (document.hidden) return;
+    const { data } = await sb.from("catalog_items").select("pid,code,name,category,unit,retail_cents,wholesale_cents,stock_milli,stock_level,photo_url").eq("store_id", s.id).limit(5000);
+    if (data) { items = new Map(data.map((it) => [it.pid, it])); render(); stamp(); }
+  });
+}
+main().catch(() => state("Sin conexión", "No se pudo cargar el catálogo. Revisa tu internet e intenta de nuevo."));
+</script>
+</body>
+</html>
